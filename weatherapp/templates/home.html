@@ -1,0 +1,429 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            transition: background 0.8s ease-in-out;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 20px;
+            width: 380px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 70%;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            background: #ff9800;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        .weather-info {
+            margin-top: 20px;
+        }
+
+        img {
+            width: 80px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+
+<body
+{% if weather %}
+    style="background-image: url('https://source.unsplash.com/1600x900/?{{ weather.city }},city');"
+{% else %}
+    style="background-image: url('https://source.unsplash.com/1600x900/?sky');"
+{% endif %}
+>
+
+<div class="overlay">
+    <div class="card">
+
+        <h1>🌦 Weather App</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if weather %}
+            <div class="weather-info">
+                <h2>{{ weather.city }}</h2>
+
+                <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
+
+                <p>🌡 Temperature: {{ weather.temperature }} °C</p>
+                <p>🌥 Description: {{ weather.description }}</p>
+                <p>💧 Humidity: {{ weather.humidity }}%</p>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html> -->
+
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-size: cover;
+            background-position: center;
+            transition: background 0.8s ease;
+        }
+
+        .overlay {
+            background: rgba(0,0,0,0.6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            width: 400px;
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            background: orange;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .loader {
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid orange;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            margin: 15px auto;
+            display: none;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .forecast {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .forecast div {
+            text-align: center;
+        }
+
+        .dark-mode {
+            background: #111 !important;
+        }
+
+        .dark-card {
+            background: rgba(0,0,0,0.8) !important;
+        }
+
+    </style>
+</head>
+
+<body
+{% if weather %}
+style="background-image: url('https://source.unsplash.com/1600x900/?{{ weather.city }},city');"
+{% endif %}
+>
+
+<div class="overlay">
+<div class="card">
+
+<button onclick="toggleMode()" style="float:right;">🌙</button>
+
+<h1>🌦 Weather App</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="city" placeholder="Enter city" required>
+    <button type="submit">Search</button>
+</form>
+
+<div id="loader" class="loader"></div>
+
+{% if weather %}
+    <h2>{{ weather.city }}</h2>
+    <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
+    <p>Temp: {{ weather.temperature }} °C</p>
+    <p>{{ weather.description }}</p>
+    <p>Humidity: {{ weather.humidity }}%</p>
+{% endif %}
+
+{% if forecast %}
+    <h3>5 Day Forecast</h3>
+    <div class="forecast">
+        {% for day in forecast %}
+            <div>
+                <p>{{ day.date }}</p>
+                <img src="http://openweathermap.org/img/wn/{{ day.icon }}.png">
+                <p>{{ day.temp }}°C</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+</div>
+</div>
+
+<script>
+const form = document.querySelector("form");
+const loader = document.getElementById("loader");
+
+form.addEventListener("submit", function(){
+    loader.style.display = "block";
+});
+
+function toggleMode(){
+    document.body.classList.toggle("dark-mode");
+    document.querySelector(".card").classList.toggle("dark-card");
+}
+</script>
+
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #0f2027, #203a43);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            width: 420px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+            animation: floatCard 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%,100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        input {
+            padding: 12px;
+            width: 70%;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            background: #ff9800;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff7b00;
+        }
+
+        .weather-main img {
+            width: 120px;
+        }
+
+        .weather-main h2 {
+            margin: 10px 0 5px;
+        }
+
+        .weather-main p {
+            margin: 5px 0;
+            font-weight: 300;
+        }
+
+        .forecast {
+            margin-top: 25px;
+        }
+
+        .forecast-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .forecast-card {
+            background: rgba(255,255,255,0.15);
+            padding: 10px;
+            border-radius: 15px;
+            width: 70px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .forecast-card:hover {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .forecast-card img {
+            width: 40px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🌦 Weather App</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if weather %}
+    <div class="weather-main">
+        <h2>{{ weather.city }}</h2>
+        <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@4x.png">
+        <p style="font-size:20px;">🌡 {{ weather.temperature }} °C</p>
+        <p>{{ weather.description }}</p>
+        <p>💧 Humidity: {{ weather.humidity }}%</p>
+    </div>
+    {% endif %}
+
+    {% if forecast %}
+    <div class="forecast">
+        <h3>5 Day Forecast</h3>
+        <div class="forecast-container">
+            {% for day in forecast %}
+            <div class="forecast-card">
+                <p>{{ day.date|slice:":5" }}</p>
+                <img src="http://openweathermap.org/img/wn/{{ day.icon }}.png">
+                <p>{{ day.temp }}°</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+# Environment variables
+.env
+
+# Database
+db.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+myenv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Python packaging
+*.egg-info/
+build/
+dist/
+
+# Log files
+*.log
+
+# # Python
+# __pycache__/
+# *.py[cod]
+# *.pyo
+
+# # Virtual Environment
+# myenv/
+# venv/
+# env/
+
+# # Environment Variables
+# .env
+
+# # Database
+# db.sqlite3
+
+# # VS Code
+# .vscode/
+
+# # OS Files
+# .DS_Store
+# Thumbs.db
+
+
